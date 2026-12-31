@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build && npm test",
+  "outputDirectory": "public",
+  "functions": {
+    "api/app.mjs": {
+      "includeFiles": "ui/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/app" }
+  ]
+}
